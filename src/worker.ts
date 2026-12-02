@@ -439,9 +439,10 @@ on("POST", "/api/admin/draw-test", async (c) => {
   return json({ ok: true, people: ids.length, runs });
 }, true);
 
-on("POST", "/api/admin/notify-draw", async (c) => {
+on("POST", "/api/admin/notify-draw", async (c, req) => {
   const ed = need(c.ed);
-  const people = (await c.env.DB.prepare("SELECT p.* FROM people p JOIN assignments a ON a.giver_id=p.id AND a.year=?").bind(ed.year).all<Person>()).results;
+  const only = Number((await body(req).catch(() => ({}))).personId) || 0;
+  const people = (await c.env.DB.prepare("SELECT p.* FROM people p JOIN assignments a ON a.giver_id=p.id AND a.year=? WHERE ?=0 OR p.id=?").bind(ed.year, only, only).all<Person>()).results;
   let sent = 0;
   for (const p of people) if (await sendMail(c.env, p, "drawn", { year: ed.year })) sent++;
   return json({ ok: true, sent });

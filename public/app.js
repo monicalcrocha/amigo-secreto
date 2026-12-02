@@ -512,12 +512,13 @@ async function pageAdmin() {
 
     <div class="card"><h3 style="margin-bottom:8px">${t.people}</h3>
       <div class="table-wrap"><table class="admin-table">
-        <tr><th>${t.photo}</th><th>${t.name} / ${t.email}</th><th>${t.active}</th></tr>
+        <tr><th>${t.photo}</th><th>${t.name} / ${t.email}</th><th>${t.active}</th><th></th></tr>
         ${d.people.map((p) => `<tr data-pid="${p.id}">
           <td><label style="cursor:pointer" title="${t.upload}">${avatar(p, "md")}<input type="file" accept="image/*" class="p-photo" hidden></label></td>
           <td><input type="text" class="p-name" value="${esc(p.name)}" aria-label="${t.name}" style="margin-bottom:4px">
               <input type="email" class="p-email" value="${esc(p.email)}" placeholder="${t.missingEmail}" aria-label="${t.email}"></td>
           <td><input type="checkbox" class="p-active" ${p.active ? "checked" : ""} aria-label="${t.active}"></td>
+          <td><button type="button" class="btn ghost sm p-resend" title="${t.resendDraw}" aria-label="${t.resendDraw}" ${ed.drawn && p.email ? "" : "disabled"}>✉️</button></td>
         </tr>`).join("")}
       </table></div>
       <form id="add-person" class="ask"><input type="text" name="name" placeholder="${t.name}"><button class="btn sm">${t.addPerson}</button></form>
@@ -568,6 +569,7 @@ pageBinders.admin = () => {
     const save = () => run(() => api("PUT", `/api/admin/people/${id}`, {
       name: $(".p-name", row).value, email: $(".p-email", row).value, active: $(".p-active", row).checked,
     }), t.saved);
+    $(".p-resend", row).onclick = () => run(() => api("POST", "/api/admin/notify-draw", { personId: Number(id) }), (r) => t.emailsSent(r.sent));
     $(".p-name", row).onchange = save; $(".p-email", row).onchange = save; $(".p-active", row).onchange = save;
     $(".p-photo", row).onchange = async (e) => {
       const file = e.target.files[0];
