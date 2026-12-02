@@ -1,0 +1,34 @@
+// Copia este ficheiro para wrangler.jsonc e preenche com os teus valores.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "amigo-secreto",
+  "main": "src/worker.ts",
+  "compatibility_date": "2025-11-01",
+  // Só acessível via amigosecreto.example.com (login próprio por código de email)
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "amigosecreto.example.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "amigo-secreto",
+      "database_id": "SUBSTITUIR_PELO_ID_DA_BASE_DE_DADOS",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Lembretes por email todos os dias às 10:00 (UTC = hora de Lisboa no inverno)
+  "triggers": { "crons": ["0 10 * * *"] },
+  "vars": {
+    "SITE_URL": "https://amigosecreto.example.com",
+    "MAIL_FROM": "Amigo Secreto <natal@example.com>",
+    "ADMIN_EMAILS": "admin@example.com",
+    "ORGANIZER_PT": "a Ana",
+    "ORGANIZER_EN": "Ana"
+  }
+  // Segredo (não fica aqui): npx wrangler secret put RESEND_API_KEY
+}

@@ -1,0 +1,9 @@
+node_modules
+.wrangler
+.dev.vars
+
+# Configuração e dados reais (não vão para o GitHub)
+wrangler.jsonc
+scripts/seed.sql
+.claude/
+*.log

@@ -1,0 +1,14 @@
+{
+  "name": "amigo-secreto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply amigo-secreto --local && wrangler d1 execute amigo-secreto --local --file=./scripts/seed.sql",
+    "db:remote": "wrangler d1 migrations apply amigo-secreto --remote && wrangler d1 execute amigo-secreto --remote --file=./scripts/seed.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.40.0"
+  }
+}
